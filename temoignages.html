@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Témoignages | Lycée de Bahouan</title>
+<meta name="description" content="Ce que parents, élèves, anciens et enseignants disent de leur expérience au Lycée de Bahouan.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=25.9">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="tm">
+<div class="wrap">
+ <h1>Témoignages - Ils parlent de nous</h1>
+ <p class="lead">Découvrez ce que parents, élèves et enseignants disent de leur expérience au Lycée de Bahouan</p>
+ <div class="tm-filtres" id="tm-filtres"><button type="button" class="tm-f on" data-f="tous"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.500"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Tous</span></button><button type="button" class="tm-f" data-f="par"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><path d="M5 20c.6-4 3.500-6 7-6s6.400 2 7 6"/></svg><span>Parents</span></button><button type="button" class="tm-f" data-f="ele"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5zM7 12v4c0 1.500 2.500 3 5 3s5-1.500 5-3v-4"/></svg><span>Élèves</span></button><button type="button" class="tm-f" data-f="anc"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-7a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h7z"/></svg><span>Anciens</span></button><button type="button" class="tm-f" data-f="ens"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M12 16v4"/></svg><span>Enseignants</span></button></div>
+ <div class="tm-grille" id="tm-grille"><p class="gris">Chargement des témoignages…</p></div>
+ <p class="tm-plus"><button type="button" class="btn gris" id="tm-plus" hidden>Voir plus de témoignages</button></p>
+</div>
+<section class="tm-stats"><div class="wrap tm-st"><div><b id="tm-n">0</b><span>Témoignages publiés</span></div><div><b id="tm-p">0</b><span>De parents</span></div><div><b id="tm-e">0</b><span>D'élèves et d'anciens</span></div></div></section>
+<div class="wrap"><section class="tm-cta" id="tm-cta"><h2>Votre expérience compte pour nous</h2><p>Partagez votre témoignage et aidez la future génération à choisir le Lycée de Bahouan</p>
+ <button type="button" class="tm-bouton" id="tm-ouvre">Laissez votre témoignage <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16zM14 6l3 3"/></svg></button>
+ <form class="form tm-form" id="f-tem" hidden><label>Votre nom<input name="nom" required maxlength="80"></label><label>Vous êtes<select name="role"><option>Élève</option><option>Parent</option><option>Ancien élève</option><option>Enseignant</option></select></label><label>Votre témoignage<textarea name="texte" required minlength="20" maxlength="600"></textarea></label><fieldset class="tm-note"><legend>Votre note</legend><span class="tm-etoiles" id="tm-etoiles"><input type="radio" name="note" id="n5" value="5" checked><label for="n5" title="5">★</label><input type="radio" name="note" id="n4" value="4"><label for="n4" title="4">★</label><input type="radio" name="note" id="n3" value="3"><label for="n3" title="3">★</label><input type="radio" name="note" id="n2" value="2"><label for="n2" title="2">★</label><input type="radio" name="note" id="n1" value="1"><label for="n1" title="1">★</label></span></fieldset><label>Votre photo (facultatif)<input type="file" name="photo" accept="image/*"></label><label>Lien d'une vidéo YouTube ou Vimeo (facultatif)<input type="url" name="video" maxlength="200" placeholder="https://www.youtube.com/watch?v=…"></label><button class="btn dark" type="submit">Envoyer</button><div class="msg" role="status"></div><small>Votre message sera lu par l'administration avant d'être publié.</small></form></section></div>
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script>
+(async function(){
+  /* Données : collection « temoignages » (approuvés uniquement), comme sur la page Réussite. */
+  const $=id=>document.getElementById(id);
+  let L=[]; try{ if(window.DB){ const s=await DB.collection("temoignages").where("approuve","==",true).get(); s.forEach(d=>L.push(d.data())); } }catch(e){}
+  const cat=x=>{ const r=String(x.role||"").toLowerCase(); return /parent|m[èe]re|p[èe]re|tuteur/.test(r)?"par":/ancien|alumni|bac 20/.test(r)?"anc":/enseignant|professeur|prof\b/.test(r)?"ens":/[ée]l[èe]ve/.test(r)?"ele":"autre"; };
+  const ts=x=>{ const c=x.createdAt; return c&&c.toMillis?c.toMillis():(c?new Date(c).getTime():0); };
+  L.sort((a,b)=>ts(b)-ts(a));
+  const star='<svg viewBox="0 0 24 24" width="16" height="16" fill="#e0a82e" aria-hidden="true"><path d="m12 2.500 2.900 6 6.600.9-4.800 4.600 1.200 6.500L12 17.400 6.100 20.500l1.200-6.500L2.500 9.400l6.600-.9z"/></svg>';
+  const cal='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg>';
+  const ini=n=>String(n||"?").trim().split(/\s+/).map(w=>w[0]).slice(0,2).join("").toUpperCase();
+  const video=u=>{ let m=String(u||"").match(/^https:\/\/(?:www\.)?(?:youtube\.com\/watch\?(?:[^#]*&)?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{11})/); if(m) return "https://www.youtube-nocookie.com/embed/"+m[1]; m=String(u||"").match(/^https:\/\/(?:www\.)?vimeo\.com\/(\d+)/); return m?"https://player.vimeo.com/video/"+m[1]:""; };
+  $("tm-grille").addEventListener("error",e=>{ const i=e.target; if(i.tagName==="IMG"&&i.dataset.ini){ const sp=document.createElement("span"); sp.className="tm-av"; sp.textContent=i.dataset.ini; i.replaceWith(sp); } },true);
+  $("tm-grille").addEventListener("click",e=>{ const b=e.target.closest(".tm-vid"); if(!b) return; const src=video(b.dataset.v); if(!src) return; const fr=document.createElement("iframe"); fr.className="tm-frame"; fr.src=src; fr.allow="encrypted-media; picture-in-picture; fullscreen"; fr.allowFullscreen=true; fr.title="Vidéo"; fr.loading="lazy"; b.replaceWith(fr); });
+  /* photo : réduite à 480 px avant l'envoi (légère, publiée seulement après approbation) */
+  const reduire=file=>new Promise((ok,ko)=>{ const im=new Image(), u=URL.createObjectURL(file); im.onload=()=>{ const k=Math.min(1,480/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); c.toBlob(b=>b?ok(new File([b],"temoin.jpg",{type:"image/jpeg"})):ko(new Error("image")),"image/jpeg",.82); }; im.onerror=()=>ko(new Error("image")); im.src=u; });
+  let cur="tous", nb=6;
+  const liste=()=>L.filter(x=>cur==="tous"||cat(x)===cur);
+  const rendre=()=>{ const f=liste();
+    $("tm-grille").innerHTML=f.length?f.slice(0,nb).map(x=>'<article class="tm-carte"><div class="tm-top">'+(x.photo?'<img class="tm-av" alt="" data-ini="'+esc(ini(x.nom))+'" loading="lazy" src="'+esc(window.cld?cld(x.photo,160):x.photo)+'">':'<span class="tm-av">'+esc(ini(x.nom))+'</span>')+'<div><h3>'+esc(x.nom||"")+"</h3><b>"+esc(x.role||"")+"</b>"+(x.note>=1&&x.note<=5?'<span class="tm-st5" role="img" aria-label="'+x.note+' / 5">'+"★".repeat(x.note)+'<i>'+"★".repeat(5-x.note)+"</i></span>":"")+"</div></div><p>"+esc(x.texte||"")+"</p>"+(video(x.video)?'<button type="button" class="tm-vid" data-v="'+esc(x.video)+'">▶ Voir la vidéo</button>':"")+(ts(x)?'<small>'+cal+" "+esc(fmtDate(ts(x)))+"</small>":"")+"</article>").join(""):'<p class="gris">'+(L.length?"Aucun témoignage dans cette catégorie.":"Soyez le premier à témoigner.")+"</p>";
+    $("tm-plus").hidden=f.length<=nb; };
+  $("tm-filtres").addEventListener("click",e=>{ const b=e.target.closest("[data-f]"); if(!b) return; cur=b.dataset.f; nb=6; document.querySelectorAll(".tm-f").forEach(x=>x.classList.toggle("on",x===b)); rendre(); });
+  $("tm-plus").onclick=()=>{ nb+=6; rendre(); };
+  $("tm-n").textContent=L.length; $("tm-p").textContent=L.filter(x=>cat(x)==="par").length; $("tm-e").textContent=L.filter(x=>cat(x)==="ele"||cat(x)==="anc").length;
+  rendre();
+  /* Envoi : exactement la même règle que sur la page Réussite (relecture par l'administration avant publication). */
+  const f=$("f-tem"); $("tm-ouvre").onclick=()=>{ f.hidden=!f.hidden; if(!f.hidden) f.querySelector("input").focus(); };
+  const hp=document.createElement("input"); hp.name="website"; hp.tabIndex=-1; hp.autocomplete="off"; hp.style.cssText="position:absolute;left:-9999px"; f.appendChild(hp);
+  f.onsubmit=async e=>{ e.preventDefault(); const m=f.querySelector(".msg"); m.className="msg";
+    if(hp.value){ f.reset(); m.className="msg ok"; m.textContent="Merci !"; return; }
+    if(Date.now()-(+localStorage.getItem("bhn_cd_tem")||0)<120000){ m.className="msg err"; m.textContent="Merci de patienter quelques minutes avant un nouvel envoi."; return; }
+    const vu=f.video.value.trim(); if(vu&&!video(vu)){ m.className="msg err"; m.textContent="Le lien de la vidéo doit venir de YouTube ou de Vimeo (https://…)."; return; }
+    const doc={nom:f.nom.value.trim().slice(0,80),role:f.role.value,texte:f.texte.value.trim().slice(0,600),note:+(f.note.value||5),approuve:false,createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(vu) doc.video=vu;
+    try{ const ph=f.photo.files[0]; if(ph){ m.textContent="Envoi de la photo…"; try{ doc.photo=await uploadToCloudinary(await reduire(ph)); }catch(e2){ m.className="msg err"; m.textContent="La photo n'a pas pu être envoyée. Réessayez sans photo ou avec une autre image."; return; } }
+      await DB.collection("temoignages").add(doc);
+      localStorage.setItem("bhn_cd_tem",String(Date.now())); f.reset(); m.className="msg ok"; m.textContent="Merci ! Votre témoignage sera publié après relecture."; }
+    catch(err){ m.className="msg err"; m.textContent="L'envoi a échoué. Réessayez plus tard."; } };
+})();
+</script>
+</body>
+</html>

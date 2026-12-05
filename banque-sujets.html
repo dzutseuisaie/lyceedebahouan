@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Banque de sujets d'examens | Lycée de Bahouan</title>
+<meta name="description" content="Banque de sujets d'examens du Lycée de Bahouan : téléchargez les épreuves en PDF.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=26.3">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="bs">
+<div class="wrap">
+<div id="bs-garde" hidden><h1>Banque de Sujets d'Examens</h1><p class="lead">Connectez-vous avec votre compte élève, parent ou enseignant pour accéder aux sujets.</p><p><a class="btn dark" href="connexion.html">Se connecter</a></p></div>
+<div id="bs-app" hidden>
+<section class="bs-hero"><div class="bs-ht"><h1>Banque de Sujets d'Examens</h1><p>Accédez aux sujets d'examens du Lycée de Bahouan • Téléchargez les épreuves • Consultez les corrigés quand ils sont publiés</p></div>
+ <div class="bs-st"><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg><span><b id="bs-n">0</b>sujets disponibles</span></div><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-7a3 3 0 0 0-3 3v12a3 3 0 0 1 3-3h7z"/></svg><span><b id="bs-m">0</b>matières</span></div><div><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 20c.4-3.6 3-5.6 6-5.6s5.6 2 6 5.6"/><circle cx="17" cy="9.5" r="2.4"/></svg><span><b id="bs-c">0</b>classes concernées</span></div></div></section>
+<form class="bs-filtres" id="bs-f"><label class="bs-q"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="bs-q" type="search" placeholder="Rechercher un sujet, matière, classe..."></label>
+ <label>Année<select id="bs-an"></select></label><label>Matière<select id="bs-ma"></select></label><label>Niveau<select id="bs-cl"></select></label><label>Type<select id="bs-ty"></select></label><button class="bs-go" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg> Filtrer</button></form>
+<div class="bs-puces" id="bs-puces"></div>
+<div class="bs-ligne"><h2 id="bs-t">Résultats</h2><label>Trier par : <select id="bs-tri"><option value="r">Plus récents</option><option value="a">Matière (A-Z)</option></select></label></div>
+<div class="bs-grille" id="bs-g"></div>
+<nav class="bs-pages" id="bs-pages" aria-label="Pagination"></nav><p class="bs-aff" id="bs-aff"></p>
+</div></div>
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script src="assets/edition.js?v=24.0"></script>
+<script>
+(async function(){
+  /* Données : collection « examens_fichiers » (examen, classe, annee, matiere, name, url), la même que « Cours et épreuves ». */
+  const $=id=>document.getElementById(id);
+  let ok=false; try{ if(window.Session){ await Session.ready; ok=!!(Session.authUser&&!Session.authUser.isAnonymous); } }catch(e){}
+  if(!ok){ $("bs-garde").hidden=false; return; }
+  $("bs-app").hidden=false;
+  let L=[]; try{ if(window.DB){ const s=await DB.collection("examens_fichiers").get(); s.forEach(d=>L.push(Object.assign({id:d.id},d.data()))); } }catch(e){}
+  L=L.filter(x=>x.url);
+  const ts=x=>{ const c=x.createdAt; return c&&c.seconds?c.seconds*1000:(c&&c.toMillis?c.toMillis():(c?new Date(c).getTime()||0:0)); };
+  const corr=x=>/corrig/i.test((x.name||"")+" "+(x.examen||""));
+  const sujets=L.filter(x=>!corr(x));
+  const corrige=s=>L.find(c=>corr(c)&&c.matiere===s.matiere&&c.classe===s.classe&&c.annee===s.annee);
+  const uniq=k=>[...new Set(sujets.map(x=>x[k]).filter(Boolean))].sort();
+  const rempl=(id,t,l)=>{ $(id).innerHTML='<option value="">'+t+"</option>"+l.map(v=>"<option>"+esc(v)+"</option>").join(""); };
+  rempl("bs-an","Toutes",uniq("annee").reverse()); rempl("bs-ma","Toutes les matières",uniq("matiere")); rempl("bs-cl","Toutes les classes",uniq("classe")); rempl("bs-ty","Tous les types",uniq("examen"));
+  $("bs-n").textContent=sujets.length; $("bs-m").textContent=uniq("matiere").length; $("bs-c").textContent=uniq("classe").length;
+  const PAR=6; let page=1;
+  const F=()=>{ const q=$("bs-q").value.trim().toLowerCase(), a=$("bs-an").value, m=$("bs-ma").value, c=$("bs-cl").value, t=$("bs-ty").value;
+    let f=sujets.filter(x=>(!a||x.annee===a)&&(!m||x.matiere===m)&&(!c||x.classe===c)&&(!t||x.examen===t)&&(!q||[x.matiere,x.classe,x.examen,x.annee,x.name].join(" ").toLowerCase().includes(q)));
+    f.sort($("bs-tri").value==="a"?(p,r)=>String(p.matiere).localeCompare(String(r.matiere)):(p,r)=>String(r.annee).localeCompare(String(p.annee))||ts(r)-ts(p)); return f; };
+  const pdf='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#c0392b" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/></svg>';
+  const dl='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v10m-4-4 4 4 4-4M5 20h14"/></svg>', eye='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const rendre=()=>{ const f=F(), np=Math.max(1,Math.ceil(f.length/PAR)); if(page>np) page=np;
+    $("bs-t").textContent="Résultats ("+f.length+" sujet"+(f.length>1?"s":"")+" trouvé"+(f.length>1?"s":"")+")";
+    const pu=[]; ["bs-an","bs-ma","bs-cl","bs-ty"].forEach(i=>{ if($(i).value) pu.push('<button type="button" data-i="'+i+'">'+esc($(i).value)+" ×</button>"); }); $("bs-puces").innerHTML=pu.join("");
+    $("bs-g").innerHTML=f.length?f.slice((page-1)*PAR,page*PAR).map(x=>{ const c=corrige(x); return '<article class="bs-c"><div class="bs-b"><span class="bs-pdf">'+pdf+" PDF</span><span class=\"bs-an\">"+esc(x.examen||"")+" "+esc(x.annee||"")+"</span></div><h3>"+esc(x.matiere||"")+" "+esc(x.examen||"")+" "+esc(x.annee||"")+"</h3><p>"+esc(x.classe||"")+(x.name?" • "+esc(x.name):"")+'</p><div class="bs-bt"><a class="bs-d" href="'+esc(x.url)+'" target="_blank" rel="noopener" download>'+dl+" Télécharger</a>"+(c?'<a class="bs-v" href="'+esc(c.url)+'" target="_blank" rel="noopener">'+eye+" Voir corrigé</a>":'<span class="bs-v off">Corrigé non publié</span>')+"</div></article>"; }).join(""):'<p class="gris">Aucun sujet ne correspond.</p>';
+    const nums=[]; for(let i=1;i<=np;i++){ if(i===1||i===np||Math.abs(i-page)<=1||np<=6) nums.push(i); else if(nums[nums.length-1]!=="…") nums.push("…"); }
+    $("bs-pages").hidden=np<2; $("bs-pages").innerHTML='<button type="button" data-p="'+(page-1)+'"'+(page<2?" disabled":"")+'>‹</button>'+nums.map(n=>n==="…"?"<span>…</span>":'<button type="button" class="'+(n===page?"on":"")+'" data-p="'+n+'">'+n+"</button>").join("")+'<button type="button" data-p="'+(page+1)+'"'+(page>=np?" disabled":"")+'>›</button>';
+    $("bs-aff").textContent=f.length?"Affichage "+((page-1)*PAR+1)+"-"+Math.min(page*PAR,f.length)+" sur "+f.length+" sujets":""; };
+  $("bs-f").addEventListener("submit",e=>{ e.preventDefault(); page=1; rendre(); });
+  ["bs-an","bs-ma","bs-cl","bs-ty","bs-tri"].forEach(i=>$(i).addEventListener("change",()=>{ page=1; rendre(); })); $("bs-q").addEventListener("input",()=>{ page=1; rendre(); });
+  $("bs-puces").addEventListener("click",e=>{ const b=e.target.closest("[data-i]"); if(b){ $(b.dataset.i).value=""; page=1; rendre(); } });
+  $("bs-pages").addEventListener("click",e=>{ const b=e.target.closest("[data-p]"); if(b&&!b.disabled){ page=+b.dataset.p; rendre(); window.scrollTo({top:$("bs-t").offsetTop-100,behavior:"smooth"}); } });
+  rendre();
+})();
+</script>
+</body>
+</html>

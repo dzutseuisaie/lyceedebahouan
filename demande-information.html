@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Demande d'information | Lycée de Bahouan</title>
+<meta name="description" content="Demande d'information : inscription, transfert, scolarité et bourses au Lycée de Bahouan.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=25.3">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="di">
+<div class="wrap">
+<nav class="di-fil" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a> › <a href="admissions.html">Admissions</a> › <span>Demande d'Information</span></nav>
+<div class="di-wrap">
+ <div class="di-gauche">
+  <h1>Demande d'Information</h1>
+  <p class="lead">Remplissez ce formulaire pour obtenir des informations sur nos formations, procédures d'inscription et services. Notre équipe vous répond sous 24-48h ouvrées.</p>
+  <form class="form di-form" id="f-info">
+   <input type="hidden" name="type" value="demande-information">
+   <input type="hidden" name="type_demande" id="di-types" value="">
+   <div class="di-grille">
+    <label>Nom *<input name="nom" required autocomplete="family-name" placeholder="Ex: Kamdem"></label>
+    <label>Prénom *<input name="prenom" required autocomplete="given-name" placeholder="Ex: Marie"></label>
+    <label>Email *<span class="di-ch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input name="email" type="email" required autocomplete="email" placeholder="adresse@email.com"></span></label>
+    <label>Téléphone<span class="di-ch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input name="telephone" type="tel" autocomplete="tel" placeholder="+237 6XX XXX XXX"></span></label>
+    <label>Statut<select name="statut"><option>Parent</option><option>Élève</option><option>Ancien</option></select></label>
+    <div class="di-champ"><b>Type de demande</b><div class="di-pills" id="di-pills"><button type="button" class="on" data-v="Inscription">Inscription</button><button type="button" data-v="Transfert">Transfert</button><button type="button" data-v="Scolarité">Scolarité</button><button type="button" data-v="Bourses">Bourses</button></div></div>
+   </div>
+   <label>Message *<textarea name="message" required placeholder="Expliquez votre besoin : programme souhaité, niveau de classe, questions particulières..."></textarea></label>
+   <div class="di-champ"><b>Pièce jointe</b><label class="di-depot" id="di-depot"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 8.5a4.5 4.5 0 0 1 0 9.500z"/></svg><span><span id="di-fic">Glissez-déposez vos fichiers ici ou <u>Parcourir</u></span><small>Formats acceptés : PDF, JPG, PNG • Max 5 Mo</small></span><input type="file" id="di-fichier" accept=".pdf,.jpg,.jpeg,.png" hidden></label></div>
+   <p class="di-conf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span> En envoyant ce formulaire, vous acceptez notre <a href="politique-confidentialite.html">politique de confidentialité</a> et de traitement des données.</span></p>
+   <div class="di-bas"><button class="btn dark di-envoi" type="submit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg> Envoyer la demande</button><div class="di-conf-ok"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Confirmation : vous recevrez un email de confirmation à l'adresse indiquée</span></div></div>
+   <div class="msg" role="status"></div>
+  </form>
+ </div>
+ <aside class="di-droite">
+  <section class="di-bloc"><h2>Infos Pratiques <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></h2>
+   <div class="di-lig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Adresse</b><b>Lycée de Bahouan</b><span>Bahouan, Ouest Cameroun</span></div></div>
+   <div class="di-lig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><b>Téléphone</b><a href="tel:+237233445566" data-tel>+237 233 44 55 66</a></div></div>
+   <div class="di-lig"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Horaires du secrétariat</b><span>Lundi - Vendredi : 07h30 - 16h30</span><span>Samedi : 08h00 - 12h00</span><span>Dimanche : Fermé</span></div></div>
+  </section>
+  <section class="di-bloc"><h2><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 17h.01"/></svg> FAQ rapide</h2>
+   <details><summary><span>Quels documents fournir ?</span><small>Acte de naissance, bulletins, photo 4x4</small></summary></details>
+   <details><summary><span>Délai de réponse ?</span><small>Réponse sous 24-48h par email ou téléphone</small></summary></details>
+   <details><summary><span>Visite du lycée possible ?</span><small>Oui, sur rendez-vous au secrétariat</small></summary></details>
+  </section>
+  <a class="di-aide" href="mailto:dzutseuisaie@gmail.com"><b>Besoin d'aide ?</b><span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> dzutseuisaie@gmail.com</span></a>
+ </aside>
+</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script src="assets/edition.js?v=24.0"></script>
+<script>
+(function(){
+  var f=document.getElementById("f-info"), pills=document.getElementById("di-pills"), h=document.getElementById("di-types");
+  function maj(){ h.value=[].map.call(pills.querySelectorAll(".on"),function(b){return b.dataset.v;}).join(", "); }
+  pills.addEventListener("click",function(e){ var b=e.target.closest("button"); if(!b) return; b.classList.toggle("on"); maj(); }); maj();
+  var inp=document.getElementById("di-fichier"), lab=document.getElementById("di-fic");
+  inp.addEventListener("change",function(){ var x=inp.files[0]; lab.textContent=x?x.name:"Glissez-déposez vos fichiers ici ou Parcourir"; });
+  bindForm(f,"demandes","Merci, votre demande est bien envoyée. Nous vous répondons sous 24-48h ouvrées.");
+})();
+</script>
+</body>
+</html>

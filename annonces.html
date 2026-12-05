@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Annonces officielles | Lycée de Bahouan</title>
+<meta name="description" content="Les annonces officielles du Lycée de Bahouan, classées par catégorie.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=25.4">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="an">
+<div class="wrap an-wrap">
+ <div class="an-main">
+  <h1>Annonces Officielles</h1>
+  <p class="lead">Retrouvez toutes les informations officielles du lycée, classées par catégorie</p>
+  <div class="an-filtres" id="an-filtres"></div>
+  <h2 class="an-epingle" id="an-ep-t" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v8"/></svg> Épinglées en haut</h2>
+  <div id="an-une"></div>
+  <div class="an-grille" id="an-grille"><p class="gris">Chargement des annonces…</p></div>
+  <p class="an-plus"><button type="button" class="btn gris" id="an-plus" hidden>Voir plus d'annonces</button></p>
+ </div>
+ <aside class="an-lat">
+  <button type="button" class="an-abo" id="an-abo"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg> S'abonner aux annonces</button>
+  <section class="an-bloc"><h3><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg> Calendrier - Prochains événements</h3>
+   <div class="an-cal-t"><button type="button" id="an-prev" aria-label="Mois précédent">«</button><b id="an-mois"></b><button type="button" id="an-next" aria-label="Mois suivant">»</button></div>
+   <div class="an-cal" id="an-cal"></div>
+   <ul class="an-evts" id="an-evts"></ul>
+  </section>
+  <section class="an-aide"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> <span>Besoin d'aide ? Contact : <a href="mailto:dzutseuisaie@gmail.com">dzutseuisaie@gmail.com</a></span></section>
+ </aside>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script src="assets/edition.js?v=24.0"></script>
+<script>
+(async function(){
+  /* Données : collection « annonces » (type, texte, date) et « evenements » (date, titre), lecture libre comme avant. */
+  const $=id=>document.getElementById(id);
+  let L=[], EV=[];
+  /* Visiteurs : annonces publiques (case « afficher sur la page d'accueil »). Élèves, parents et personnel connectés : toutes les annonces. */
+  let connecte=false; try{ if(window.Session&&Session.ready){ await Session.ready; connecte=!!(Session.authUser&&!Session.authUser.isAnonymous); } }catch(e){}
+  try{ if(window.DB){ const s=await DB.collection("annonces").orderBy("date","desc").limit(80).get(); s.forEach(d=>{const x=d.data(); if(x.texte&&(connecte||x.public)) L.push(Object.assign({id:d.id},x));}); } }catch(e){}
+  try{ if(window.DB){ const s=await DB.collection("evenements").orderBy("date").get(); s.forEach(d=>EV.push(d.data())); } }catch(e){}
+  L.sort((a,b)=>String(b.date||"").localeCompare(String(a.date||"")));
+  const I=p=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+  const IC={
+    all:'<rect x="4" y="4" width="16" height="16" rx="3"/>',
+    "Information":'<path d="M3 9l9-5 9 5-9 5zM7 12v4c0 1.500 2.500 3 5 3s5-1.500 5-3v-4"/>',
+    "Communiqué":'<path d="M4 5h16v11H9l-5 4z"/>',
+    "Ordre":'<path d="M12 4 2.500 20h19zM12 10v4M12 17h.01"/>',
+    "Message":'<rect x="3.500" y="5" width="17" height="14" rx="2.500"/><path d="m3.500 7 8.500 6 8.500-6"/>'};
+  const COUL={"Information":"vert","Communiqué":"bleu","Ordre":"rouge","Message":"nuit"};
+  const ico=t=>I(IC[t]||IC.Message);
+  const jour=d=>{ const t=new Date(d); return isNaN(t)?"":t.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}).replace(/\.(?=\s)/,"."); };
+  const heure=d=>{ const t=new Date(d); return isNaN(t)?"":t.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":"," : ").replace(" : ",":"); };
+  const coupe=(s,n)=>{ s=String(s||"").trim(); if(s.length<=n) return s; const c=s.slice(0,n); return c.slice(0,c.lastIndexOf(" ")>30?c.lastIndexOf(" "):n)+"…"; };
+  const scinde=a=>{ const p=String(a.texte).split(/\n+/).map(x=>x.trim()).filter(Boolean); const titre=coupe(p[0],90); const reste=(p.length>1?p.slice(1).join(" "):(p[0].length>90?p[0]:"")); return {titre:titre,corps:reste}; };
+
+  let cur="", nb=6;
+  const types=[...new Set(L.map(a=>a.type||"Message"))];
+  const filtres=()=>{ $("an-filtres").innerHTML=[""].concat(types).map(t=>'<button type="button" class="an-f'+(t===cur?" on":"")+" "+(COUL[t]||"")+'" data-t="'+esc(t)+'">'+(t?ico(t):"")+"<span>"+(t?esc(t):"Toutes")+"</span></button>").join(""); };
+  const liste=()=>L.filter(a=>!cur||(a.type||"Message")===cur);
+  const rendre=()=>{
+    const f=liste(); const une=f[0], reste=f.slice(1);
+    $("an-ep-t").hidden=!une;
+    $("an-une").innerHTML=une?(function(a){ const s=scinde(a), t=a.type||"Message";
+      return '<article class="an-une '+(COUL[t]||"")+'"><div class="an-im">'+ico(t).replace(/width="18" height="18"/,'width="54" height="54"')+'<span class="an-b">'+esc(t.toUpperCase())+'</span></div><div><span class="an-tag">'+esc(t)+'</span><h3>'+esc(s.titre)+'</h3><p class="an-date">'+I('<rect x="3.500" y="5" width="17" height="15" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/>')+" Publié le "+esc(jour(a.date))+(heure(a.date)?" • "+esc(heure(a.date)):"")+"</p>"+(s.corps?"<p>"+esc(coupe(s.corps,320))+"</p>":"")+'<p class="an-aut">'+I('<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/>')+" Auteur : Direction du Lycée</p></div></article>"; })(une):"";
+    $("an-grille").innerHTML=reste.length?reste.slice(0,nb).map(a=>{ const s=scinde(a), t=a.type||"Message";
+      return '<article class="an-carte"><div class="an-im '+(COUL[t]||"")+'">'+ico(t).replace(/width="18" height="18"/,'width="46" height="46"')+'<span class="an-b '+(COUL[t]||"")+'">'+esc(t)+'</span></div><h3>'+esc(s.titre)+'</h3><p class="an-date">Publié le '+esc(jour(a.date))+"</p>"+(s.corps?"<p>"+esc(coupe(s.corps,170))+"</p>":"")+'<p class="an-aut">'+I('<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/>')+" Auteur : Direction du Lycée"+((t==="Communiqué"||t==="Ordre")?' <b class="an-imp">Important</b>':"")+"</p></article>"; }).join(""):(une?"":'<p class="gris">'+(L.length?"Aucune annonce dans cette catégorie.":"Aucune annonce pour le moment.")+"</p>");
+    $("an-plus").hidden=reste.length<=nb;
+  };
+  $("an-filtres").addEventListener("click",e=>{const b=e.target.closest("[data-t]"); if(b){cur=b.dataset.t; nb=6; filtres(); rendre();}});
+  $("an-plus").addEventListener("click",()=>{nb+=6; rendre();});
+  filtres(); rendre();
+
+  /* Calendrier des événements à venir (collection evenements) */
+  const MOIS=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
+  let m=new Date(); m=new Date(m.getFullYear(),m.getMonth(),1);
+  const cal=()=>{
+    const y=m.getFullYear(), mo=m.getMonth(), pre=(new Date(y,mo,1).getDay()+6)%7, nj=new Date(y,mo+1,0).getDate();
+    const evs=EV.filter(x=>(x.date||"").slice(0,7)===y+"-"+String(mo+1).padStart(2,"0")).sort((a,b)=>a.date.localeCompare(b.date));
+    const jours={}; evs.forEach((x,i)=>{ jours[+x.date.slice(8,10)]=["rouge","vert","bleu"][i%3]; });
+    $("an-mois").textContent=MOIS[mo]+" "+y;
+    let h="Lun Mar Mer Jeu Ven Sam Dim".split(" ").map(j=>"<i>"+j+"</i>").join("");
+    for(let i=0;i<pre;i++) h+="<span></span>"; for(let d=1;d<=nj;d++) h+='<span class="'+(jours[d]||"")+'">'+d+"</span>";
+    $("an-cal").innerHTML=h;
+    $("an-evts").innerHTML=evs.length?evs.slice(0,4).map((x,i)=>'<li><b class="'+["rouge","vert","bleu"][i%3]+'"></b>'+esc(parseInt(x.date.slice(8,10),10)+" "+["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."][mo])+" — "+esc(x.titre||"")+"</li>").join(""):'<li class="gris">Aucun événement ce mois-ci.</li>';
+  };
+  $("an-prev").onclick=()=>{m=new Date(m.getFullYear(),m.getMonth()-1,1); cal();};
+  $("an-next").onclick=()=>{m=new Date(m.getFullYear(),m.getMonth()+1,1); cal();};
+  cal();
+  /* S'abonner : mène au formulaire d'abonnement déjà présent en bas de page */
+  $("an-abo").addEventListener("click",()=>{ const i=document.querySelector("#f-news input[name=email]"); if(i){ i.scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>i.focus(),500); } });
+})();
+</script>
+</body>
+</html>

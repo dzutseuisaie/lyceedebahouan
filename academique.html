@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Académique | Lycée de Bahouan</title>
+<meta name="description" content="Séries, matières, cours et épreuves en ligne, orientation et résultats d’examens au Lycée de Bahouan.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=25.3">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="mt">
+<section class="wrap mt-tete"><h1 data-cms="h1_0bf73a7">Nos Matières</h1><p data-cms="p_1e41156" class="lead">Consultez toutes les matières du lycée, les cours et les épreuves, par série.</p></section>
+<section class="wrap mt-corps" id="series">
+ <div class="mt-main">
+  <div class="mt-barre"><div class="mt-series" id="mt-series" role="group" aria-label="Filtrer par série"></div>
+   <div class="mt-rech"><input id="mt-q" type="search" placeholder="Rechercher une matière…" aria-label="Rechercher une matière"><button type="button" id="mt-reset">Réinitialiser</button></div></div>
+  <div class="mt-grille" id="mt-grille"></div>
+ </div>
+ <aside class="mt-lat"><h2>Vue d'ensemble</h2>
+  <div class="mt-stat"><b id="mt-n">0</b><span>matières actives</span></div>
+  <div class="mt-stat"><b id="mt-ns">4</b><span>séries : C, D, A Espagnol, A Allemand</span></div>
+  <div class="mt-stat"><b>En ligne</b><span>cours et épreuves consultables</span></div>
+  <div class="mt-conseil"><b>Conseil</b><p>Choisissez votre série pour voir uniquement vos matières, puis ouvrez les cours et les épreuves.</p><a class="btn small" href="espace-eleve.html#cours">Ouvrir mes cours</a></div></aside>
+</section>
+
+<section class="section ivoire"><div class="wrap">
+  <h2 data-cms="h2_370f034">Pour <em>réussir</em></h2>
+  <div class="grille3">
+    <div class="bloc"><h3 data-cms="h3_4303e5b">Cours et épreuves</h3><p data-cms="p_292a1c4">Les cours et sujets d'épreuves sont consultables en ligne.</p><a class="lien" href="espace-eleve.html#cours">Ouvrir</a></div>
+    <div class="bloc"><h3 data-cms="h3_86e4e38">Orientation</h3><p data-cms="p_aab9cf1">Méthodes de travail, motivation, métiers et formations après la 3e, la première ou le bac.</p><a class="lien" href="orientation.html">Ouvrir</a></div>
+    <div class="bloc"><h3 data-cms="h3_e5b8823">Club scientifique</h3><p data-cms="p_d1d651f">Algorithmique, programmation C++, électronique et projets Arduino.</p><a class="lien" href="club_scientifique.html">Ouvrir</a></div>
+    <div class="bloc"><h3 data-cms="h3_3659fc8">Emploi du temps</h3><p data-cms="p_a76363b">Les périodes de cours de 8h00 à 15h30, du lundi au vendredi.</p><a class="lien" href="emploi.html">Ouvrir</a></div>
+    <div class="bloc"><h3 data-cms="h3_300dc1d">Examens et résultats</h3><p data-cms="p_e4c9071">Consultez vos résultats par SMS ou avec l'application Ayoba.</p><a class="lien" href="resultats_examen.html">Ouvrir</a></div>
+    <div class="bloc"><h3 data-cms="h3_9af544d">Soutien scolaire</h3><p data-cms="p_ba9581c">Des séances de soutien sont organisées régulièrement par les enseignants.</p><a class="lien" href="demande-information.html">Se renseigner</a></div>
+  </div>
+</div></section>
+
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script src="assets/edition.js?v=24.0"></script>
+<script>
+(function(){
+  const S=window.SITE||{}, M=S.matieres||[], IM=S.matiereImages||{};
+  const SER=[["","Toutes les séries"],["C","Série C"],["D","Série D"],["AE","A Espagnol"],["AD","A Allemand"]];
+  const nomSerie=c=>(SER.find(x=>x[0]===c)||[0,c])[1];
+  let ser="",q="";
+  const ini=t=>t.split(/[\s-]+/).map(w=>w[0]).join("").slice(0,2).toUpperCase();
+  const tag=m=>!m.s?'<span class="mt-t com">Tronc commun</span>':m.s.some(x=>x==="C"||x==="D")?'<span class="mt-t sci">'+esc(m.s.map(nomSerie).join(" · "))+'</span>':'<span class="mt-t lit">'+esc(m.s.map(nomSerie).join(" · "))+'</span>';
+  function rendre(){
+    document.getElementById("mt-series").innerHTML=SER.map(x=>'<button type="button" class="'+(x[0]===ser?"on":"")+'" data-s="'+x[0]+'">'+x[1]+"</button>").join("");
+    const l=M.filter(m=>(!ser||!m.s||m.s.includes(ser))&&(!q||m.l.toLowerCase().includes(q)));
+    document.getElementById("mt-n").textContent=M.length;
+    document.getElementById("mt-grille").innerHTML=l.length?l.map(m=>'<article class="mt-carte"><h3>'+esc(m.l)+" "+tag(m)+'</h3>'+(IM[m.k]?'<img src="images/matieres/'+esc(IM[m.k])+'.jpg" alt="" loading="lazy" width="96" height="96" onerror="var i=document.createElement(\'span\');i.className=\'mt-ini\';i.textContent=this.dataset.i;this.replaceWith(i)" data-i="'+esc(ini(m.l))+'">':'<span class="mt-ini">'+esc(ini(m.l))+"</span>")+'<a class="mt-acces" href="espace-eleve.html#cours">Accéder →</a></article>').join(""):'<p style="color:var(--gris)">Aucune matière ne correspond.</p>';
+  }
+  document.getElementById("mt-series").addEventListener("click",e=>{const b=e.target.closest("[data-s]"); if(b){ser=b.dataset.s;rendre();}});
+  document.getElementById("mt-q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();rendre();});
+  document.getElementById("mt-reset").onclick=()=>{ser="";q="";document.getElementById("mt-q").value="";rendre();};
+  rendre();
+})();
+</script>
+</body>
+</html>

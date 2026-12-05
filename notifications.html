@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<title>Centre de notifications | Lycée de Bahouan</title>
+<meta name="description" content="Vos notifications du Lycée de Bahouan.">
+<link rel="icon" type="image/jpeg" href="images/logo.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a2a5c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=25.9">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/theme.css?v=25.5">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="nt">
+<div class="wrap">
+ <div id="nt-garde" hidden><h1>Centre de notifications</h1><p class="lead">Connectez-vous pour voir vos notifications.</p><p><a class="btn dark" href="connexion.html">Se connecter</a></p></div>
+ <div class="nt-wrap" id="nt-app" hidden>
+  <section class="nt-g">
+   <h1>Notifications</h1>
+   <div class="nt-filtres" id="nt-filtres"></div>
+   <div class="nt-actions"><button type="button" class="nt-b" id="nt-tout"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg> Tout marquer lu</button><button type="button" class="nt-b sombre" id="nt-param"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900l2.100 2.100M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg> Paramètres</button></div>
+   <div class="nt-liste" id="nt-liste"></div>
+  </section>
+  <aside class="nt-d">
+   <section class="nt-carte" id="nt-detail"></section>
+   <section class="nt-carte" id="nt-prefs"><h2>Préférences de Notification</h2><p class="gris">Gérez vos canaux de réception des notifications</p>
+    <div class="nt-pref"><span class="nt-pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg></span><div><b>Notifications Push</b><small>Recevoir les notifications sur l'application mobile</small></div><button type="button" class="nt-sw" id="nt-push" role="switch" aria-checked="false" aria-label="Notifications push"></button></div>
+    <div class="nt-pref off"><span class="nt-pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Notifications par Email</b><small>Recevoir un résumé quotidien par email</small></div><button type="button" class="nt-sw" disabled role="switch" aria-checked="false" aria-label="Notifications par email (indisponible)"></button></div>
+    <div class="nt-pref off"><span class="nt-pi"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="12" rx="2.500"/><path d="M8 20l3-3.500"/></svg></span><div><b>Notifications par SMS</b><small>Recevoir les alertes urgentes par SMS uniquement</small></div><button type="button" class="nt-sw" disabled role="switch" aria-checked="false" aria-label="Notifications par SMS (indisponible)"></button></div>
+    <p class="nt-note" id="nt-note"></p>
+   </section>
+  </aside>
+ </div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script src="assets/config.js?v=24.0"></script>
+<script src="assets/site.js?v=24.0"></script>
+<script src="assets/i18n.js?v=24.0"></script>
+<script src="assets/auth.js?v=24.0"></script>
+<script src="assets/notif.js?v=24.1"></script>
+<script src="assets/faq-data.js?v=24.0"></script>
+<script src="assets/extras.js?v=24.1"></script>
+<script src="assets/edition.js?v=24.0"></script>
+<script>
+(async function(){
+  const $=id=>document.getElementById(id), N=window.Notif;
+  const I=p=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+  /* Accès : réservé aux comptes connectés, comme la cloche des autres pages (mêmes notifications, même « lu / non lu »). */
+  let ok=false; try{ if(window.Session){ await Session.ready; ok=!!(Session.authUser&&!Session.authUser.isAnonymous); } }catch(e){}
+  if(!ok||!N){ $("nt-garde").hidden=false; return; }
+  $("nt-app").hidden=false;
+  await N.demarrer();
+  const b=document.getElementById("nt-btn"); if(b) b.style.display="none";   /* la cloche flottante est inutile ici */
+  let cur="tous", sel=null;
+  const quand=t=>{ const d=new Date(t||0), a=new Date(), h=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}).replace(":","h").replace(/^0/,""), j=Math.floor((new Date(a.getFullYear(),a.getMonth(),a.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);
+    return (j===0?"Aujourd'hui":j===1?"Hier":d.toLocaleDateString("fr-FR",{day:"numeric",month:"long"}))+" • "+h; };
+  const catNom=x=>{ const c=N.CATS.find(k=>k[0]===N.categorie(x)); return c?c[1]:"Autres"; };
+  const neuf=x=>(x.date||0)>N.seuil();
+  const dessin=()=>{
+    const l=N.liste(), nn=l.filter(neuf).length;
+    const ar=N.archivees(), cn={}; l.forEach(x=>{ const c=N.categorie(x); cn[c]=(cn[c]||0)+1; });
+    $("nt-filtres").innerHTML='<button type="button" class="nt-f'+(cur==="tous"?" on":"")+'" data-f="tous">Tous</button><button type="button" class="nt-f'+(cur==="nl"?" on":"")+'" data-f="nl">Non lues'+(nn?'<i>'+nn+"</i>":"")+"</button>"+
+      N.CATS.filter(c=>cn[c[0]]||cur==="c:"+c[0]).map(c=>'<button type="button" class="nt-f'+(cur==="c:"+c[0]?" on":"")+'" data-f="c:'+c[0]+'">'+c[1]+" ("+(cn[c[0]]||0)+")</button>").join("")+
+      '<button type="button" class="nt-f'+(cur==="arch"?" on":"")+'" data-f="arch">Archivées ('+ar.length+")</button>";
+    const f=cur==="arch"?ar:cur==="nl"?l.filter(neuf):cur.indexOf("c:")===0?l.filter(x=>N.categorie(x)===cur.slice(2)):l; if(!sel||!f.includes(sel)) sel=f[0]||null;
+    $("nt-liste").innerHTML=f.length?f.map((x,i)=>'<button type="button" class="nt-it'+(x===sel?" on":"")+(neuf(x)?" neuf":"")+'" data-i="'+i+'"><span class="nt-ic">'+I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')+"</span><span><b>"+esc(x.titre||"")+"</b>"+(x.texte?"<em>"+esc(x.texte)+"</em>":"")+"<small>"+esc(catNom(x)+" • "+quand(x.date))+"</small></span>"+(neuf(x)&&cur!=="arch"?'<u>Non lu</u>':"")+"</button>").join(""):'<p class="gris">'+(cur==="arch"?"Aucune notification archivée.":"Aucune notification dans cette vue.")+'</p>';
+    $("nt-liste").onclick=e=>{ const k=e.target.closest("[data-i]"); if(k){ sel=f[+k.dataset.i]; dessin(); } };
+    const x=sel;
+    $("nt-detail").innerHTML=x?'<h2><span class="nt-ic">'+I('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>')+"</span>"+esc(x.titre||"")+(neuf(x)?"<u>Non lu</u>":"")+'</h2><div class="nt-meta"><span>Reçu : <b>'+esc(quand(x.date))+"</b></span><span>Catégorie : <b>"+esc(catNom(x))+"</b></span><span>Statut : <b>"+(N.estArchive(x)?"Archivée":neuf(x)?"● Non lu":"Lu")+"</b></span></div><h3>Détails</h3><p>"+esc(x.texte||"").replace(/\n/g,"<br>")+'</p><div class="nt-bts"><button type="button" class="nt-b sombre" id="nt-lu"'+(neuf(x)?"":" disabled")+'>'+I('<path d="m5 12 4 4 10-10"/>').replace(/24/g,"18")+' Marquer comme lu</button><button type="button" class="nt-b" id="nt-arc">'+(N.estArchive(x)?"Désarchiver":"Archiver")+"</button>"+(x.lien&&x.lien!=="#"?'<a class="nt-b" href="'+esc(N.lienDe(x))+'">Ouvrir →</a>':"")+"</div>":'<p class="gris">Sélectionnez une notification pour voir le détail.</p>';
+    const ac=$("nt-arc"); if(ac) ac.onclick=()=>{ N.archiver(x,!N.estArchive(x)); sel=null; dessin(); };
+    const lu=$("nt-lu"); if(lu) lu.onclick=()=>N.marquerLu(Math.max(N.seuil(),x.date||0));
+    const perm=("Notification" in window)?Notification.permission:"denied", sw=$("nt-push");
+    sw.setAttribute("aria-checked",perm==="granted"?"true":"false"); sw.classList.toggle("on",perm==="granted");
+    $("nt-note").textContent=perm==="denied"?"Les notifications sont bloquées dans le navigateur : autorisez-les dans les réglages du site.":"E-mail et SMS : pas encore disponibles.";
+  };
+  $("nt-filtres").onclick=e=>{ const k=e.target.closest("[data-f]"); if(k){ cur=k.dataset.f; dessin(); } };
+  $("nt-tout").onclick=()=>N.marquerLu(Date.now());
+  $("nt-param").onclick=()=>$("nt-prefs").scrollIntoView({behavior:"smooth",block:"start"});
+  $("nt-push").onclick=async()=>{ if(Notification.permission!=="granted"&&"Notification" in window) await N.activer(); dessin(); };
+  N.surMaj(dessin); dessin();
+})();
+</script>
+</body>
+</html>
